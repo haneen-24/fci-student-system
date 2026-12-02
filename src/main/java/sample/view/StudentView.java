@@ -61,11 +61,11 @@ public class StudentView {
 
         searchField.setPrefHeight(45);
 
-        addButton = new Button("➕ Add Student");
+        addButton = new Button("Add Student");
 
-        editButton = new Button("✏ Edit Student");
+        editButton = new Button("Edit Student");
 
-        deleteButton = new Button("🗑 Delete Student");
+        deleteButton = new Button("Delete Student");
 
         addButton.setPrefHeight(45);
 

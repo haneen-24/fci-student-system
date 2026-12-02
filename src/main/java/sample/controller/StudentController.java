@@ -1,5 +1,5 @@
 package sample.controller;
-
+import javafx.concurrent.Task;
 import sample.service.StudentService;
 import sample.view.StudentView;
 import sample.view.AddStudentView;
@@ -101,18 +101,33 @@ public class StudentController {
                         academicYear
                 );
 
-                String error = studentService.addStudent(student);
+                addView.getSaveButton().setDisable(true);
 
-                if (error != null) {
-                    showError(error);
-                    return;
-                }
+                Task<String> addTask = new Task<String>() {
+                @Override
+                protected String call() {
+                     return studentService.addStudent(student);
+                         }
+                        };
 
-                addView.getStage().close();
+                addTask.setOnSucceeded(e -> {
+                    addView.getSaveButton().setDisable(false);
+                    String error = addTask.getValue();
+                    if (error != null) {
+                        showError(error);
+                        return;
+                    }
+                    addView.getStage().close();
+                    refreshTable();
+                    showSuccess("Student added successfully");
+                });
 
-                refreshTable();
+                addTask.setOnFailed(e -> {
+                    addView.getSaveButton().setDisable(false);
+                    showError("Failed to add student");
+                });
 
-                showSuccess("Student added successfully");
+                new Thread(addTask).start();
 
             } catch (NumberFormatException ex) {
 
@@ -179,21 +194,35 @@ public class StudentController {
                         academicYear
                 );
 
-                String error =
-                        studentService.editStudent(updatedStudent);
+                editView.getEditButton().setDisable(true);                       
 
-                if (error != null) {
+                Task<String> editTask = new Task<String>() {                        
+                    @Override
+                    protected String call() {                                       
+                        return studentService.editStudent(updatedStudent);          
+                    }
+                };
 
-                    showError(error);
+                editTask.setOnSucceeded(e -> {                                 
+                    editView.getEditButton().setDisable(false);                     
 
-                    return;
-                }
+                    String error = editTask.getValue();                         
+                    if (error != null) {
+                        showError(error);
+                        return;
+                    }
 
-                editView.getStage().close();
+                    editView.getStage().close();                               
+                    refreshTable();                                              
+                    showSuccess("Student updated successfully");
+                });
 
-                refreshTable();
+                editTask.setOnFailed(e -> {                                      
+                    editView.getEditButton().setDisable(false);
+                    showError("Failed to update student");
+                });
 
-                showSuccess("Student updated successfully");
+                new Thread(editTask).start();                                  
 
             } catch (NumberFormatException ex) {
 
@@ -219,21 +248,31 @@ public class StudentController {
 
                 return;
             }
+            String studentId = selectedStudent.getStudentId(); 
+            view.getDeleteButton().setDisable(true);
+            Task<String> deleteTask = new Task<String>() {
+                @Override
+                protected String call() {
+                    return studentService.deleteStudent(studentId);
+                }
+            };
+            deleteTask.setOnSucceeded(e -> {
+                view.getDeleteButton().setDisable(false);
+                String error = deleteTask.getValue();
+                if (error != null) {
+                    showError(error);
+                    return;
+                }
+                refreshTable();
+                showSuccess("Student deleted successfully");
+            });
+            deleteTask.setOnFailed(e -> {
+                view.getDeleteButton().setDisable(false);
+                showError("Failed to delete student");
+            });
+            new Thread(deleteTask).start();
 
-            String error = studentService.deleteStudent(
-                    selectedStudent.getStudentId()
-            );
-
-            if (error != null) {
-
-                showError(error);
-
-                return;
-            }
-
-            refreshTable();
-
-            showSuccess("Student deleted successfully");
+            
         });
     }
 

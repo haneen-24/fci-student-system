@@ -12,7 +12,7 @@ import sample.controller.StudentController;
 import sample.repository.FileCourseRepository;
 import sample.repository.FileEnrollmentRepository;
 import sample.repository.FileGradeRepository;
-import sample.repository.FileStudentRepository;
+import sample.repository.dbStudentRepository;
 import sample.service.CourseService;
 import sample.service.EnrollmentService;
 import sample.service.GradeService;
@@ -30,7 +30,7 @@ public class Main extends Application {
     public void start(Stage stage) {
 
         StudentService studentService = new StudentService(
-                new FileStudentRepository(),
+                new dbStudentRepository(),
                 new StudentValidator());
         StudentController studentController =
                 new StudentController(studentService);

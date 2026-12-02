@@ -20,7 +20,7 @@ public class StudentService {
         this.studentValidator = studentValidator;
     }
 
-    public String addStudent(Student student) {
+    public synchronized String addStudent(Student student) {
 
         String error = studentValidator.validate(student);
 
@@ -36,13 +36,19 @@ public class StudentService {
                 return "Student ID already exists";
             }
         }
+        try {
+        Thread.sleep(3000);
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return "Operation interrupted";
+    }
 
         studentRepository.add(student);
 
         return null;
     }
 
-    public String editStudent(Student student) {
+    public synchronized String editStudent(Student student) {
 
         String error = studentValidator.validate(student);
 
@@ -65,13 +71,19 @@ public class StudentService {
         if (existingStudent == null) {
             return "Student ID does not exist";
         }
+        try{
+        Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return "Operation interrupted";
+        }
 
         studentRepository.update(existingStudent, student);
 
         return null;
     }
 
-    public String deleteStudent(String studentId) {
+    public synchronized String deleteStudent(String studentId) {
 
         if (studentId == null || studentId.isBlank()) {
             return "Student ID is required";

@@ -26,7 +26,7 @@ public class EditeStudentView {
     public EditeStudentView(Student student) {
 
         stage = new Stage();
-        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initModality(Modality.NONE);
         stage.setTitle("Edit Student");
         Label title =
                 new Label("Edit Student");
@@ -86,7 +86,7 @@ public class EditeStudentView {
         vbox.setPadding(new Insets(25));
         vbox.getChildren().addAll(title, gridPane, buttonBox);
 
-        Scene scene = new Scene(vbox, 800, 600);
+        Scene scene = new Scene(vbox, 400, 380);
         stage.setScene(scene);
     }
     public Stage getStage() {

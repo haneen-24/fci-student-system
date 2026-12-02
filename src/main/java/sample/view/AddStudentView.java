@@ -26,7 +26,7 @@ public class AddStudentView {
     private final Button cancelButton;
     public AddStudentView() {
         stage = new Stage();
-        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.initModality(Modality.NONE);
         stage.setTitle("Add Student");
 
         Label title =
@@ -98,7 +98,7 @@ public class AddStudentView {
         vbox.setPadding(new Insets(10));
         vbox.getChildren().addAll(title, gridPane, buttonBox);
 
-        Scene scene = new Scene(vbox, 800, 600);
+        Scene scene = new Scene(vbox, 400, 350);
         stage.setScene(scene);
     }
     public Stage getStage() {
