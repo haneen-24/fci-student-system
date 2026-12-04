@@ -20,6 +20,7 @@ public class MainView {
     private final Button coursesButton = createMenuButton("Courses");
     private final Button enrollmentButton = createMenuButton("Enrollment");
     private final Button gradesButton = createMenuButton("Grades");
+    private final Button registrationButton = createMenuButton("Registration Desk");
 
     public MainView() {
         root.setTop(createHeader());
@@ -41,8 +42,7 @@ public class MainView {
     private VBox createSidebar() {
         Label menuTitle = new Label("MENU");
 
-        VBox sidebar = new VBox(10, menuTitle, homeButton, studentsButton,
-                coursesButton, enrollmentButton, gradesButton);
+        VBox sidebar = new VBox(10, menuTitle, homeButton, studentsButton, coursesButton, enrollmentButton, gradesButton, registrationButton);
         sidebar.setPadding(new Insets(20));
         sidebar.setPrefWidth(220);
         return sidebar;
@@ -56,7 +56,6 @@ public class MainView {
         return button;
     }
 
-    // Swap whatever is shown in the middle of the window
     public void setContent(Node node) {
         contentArea.getChildren().setAll(node);
     }
@@ -67,4 +66,5 @@ public class MainView {
     public Button getCoursesButton() { return coursesButton; }
     public Button getEnrollmentButton() { return enrollmentButton; }
     public Button getGradesButton() { return gradesButton; }
+    public Button getRegistrationButton() { return registrationButton; }
 }

@@ -9,6 +9,7 @@ import sample.controller.EnrollmentController;
 import sample.controller.GradeController;
 import sample.controller.MainController;
 import sample.controller.StudentController;
+import sample.controller.RegistrationDeskController;
 import sample.repository.FileCourseRepository;
 import sample.repository.FileEnrollmentRepository;
 import sample.repository.FileGradeRepository;
@@ -17,6 +18,7 @@ import sample.service.CourseService;
 import sample.service.EnrollmentService;
 import sample.service.GradeService;
 import sample.service.StudentService;
+import sample.service.SeatRegistrationService;
 import sample.validation.CourseValidator;
 import sample.validation.EnrollmentValidator;
 import sample.validation.GradeValidator;
@@ -66,6 +68,18 @@ public class Main extends Application {
                 () -> gradeController.getView().getRoot());
 
         controller.showHome();
+
+        SeatRegistrationService seatService = new SeatRegistrationService(
+                new FileEnrollmentRepository(),
+                new FileCourseRepository(),
+                new EnrollmentValidator());
+
+        int[] deskCounter = {0};
+        view.getRegistrationButton().setOnAction(event -> {
+            deskCounter[0]++;
+            new RegistrationDeskController(
+                    seatService, courseService, "Desk " + deskCounter[0]).show();
+        });
 
         stage.setScene(new Scene(view.getRoot(), 1100, 700));
         stage.setTitle("FCI Student System");
