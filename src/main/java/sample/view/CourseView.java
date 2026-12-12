@@ -75,10 +75,16 @@ public class CourseView {
         hoursColumn.setCellValueFactory(                          
                 new PropertyValueFactory<>("creditHours"));       
 
-        courseTable.getColumns().addAll(                          
-                codeColumn, nameColumn, hoursColumn);
         courseTable.setColumnResizePolicy(                        
                 TableView.CONSTRAINED_RESIZE_POLICY);
+
+        TableColumn<Course, Integer> capacityColumn =
+                new TableColumn<>("Capacity");
+            capacityColumn.setCellValueFactory(
+                new PropertyValueFactory<>("capacity"));
+
+        courseTable.getColumns().addAll(codeColumn, nameColumn, hoursColumn, capacityColumn);
+
         return courseTable;                                       
     }
 
@@ -108,6 +114,7 @@ public class CourseView {
         private final TextField codeField;                        
         private final TextField nameField;                       
         private final TextField hoursField;                       
+        private final TextField capacityField;                     
         private final Button saveButton;                          
         private final Button cancelButton;                        
 
@@ -118,16 +125,20 @@ public class CourseView {
 
             codeField = new TextField();                          
             nameField = new TextField();                          
-            hoursField = new TextField();                         
+            hoursField = new TextField();        
+            capacityField = new TextField();                 
             codeField.setPromptText("e.g. CS101");                
             nameField.setPromptText("e.g. Programming 1");        
             hoursField.setPromptText("e.g. 3");                   
+            capacityField.setPromptText("e.g. 30");               
 
             if (course != null) {                                 
                 codeField.setText(course.getCode());              
                 nameField.setText(course.getName());              
                 hoursField.setText(                               
                         String.valueOf(course.getCreditHours())); 
+                capacityField.setText(                              
+                        String.valueOf(course.getCapacity()));  
             }
 
             GridPane form = new GridPane();                      
@@ -138,7 +149,9 @@ public class CourseView {
             form.add(new Label("Course Name"), 0, 1);             
             form.add(nameField, 1, 1);                            
             form.add(new Label("Credit Hours"), 0, 2);           
-            form.add(hoursField, 1, 2);                           
+            form.add(hoursField, 1, 2); 
+            form.add(new Label("Capacity"), 0, 3);
+            form.add(capacityField, 1, 3);
 
             saveButton = new Button("Save");                     
             cancelButton = new Button("Cancel");                  
@@ -149,7 +162,7 @@ public class CourseView {
                     form, buttons);
             formRoot.setPadding(new Insets(25));                  
 
-            stage.setScene(new Scene(formRoot, 420, 280));        
+            stage.setScene(new Scene(formRoot, 420, 330));        
         }
 
         public TextField getCodeField() {                         
@@ -162,6 +175,10 @@ public class CourseView {
 
         public TextField getHoursField() {                        
             return hoursField;
+        }
+
+        public TextField getCapacityField() {                     
+            return capacityField;
         }
 
         public Button getSaveButton() {                           

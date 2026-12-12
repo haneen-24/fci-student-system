@@ -120,10 +120,12 @@ public class CourseController {
             String name = form.getNameField().getText().trim();   
             int hours = Integer.parseInt(                          
                     form.getHoursField().getText().trim());
-            return new Course(code, name, hours);                  
+            int capacity = Integer.parseInt(
+                    form.getCapacityField().getText().trim());
+            return new Course(code, name, hours, capacity);                  
         } catch (NumberFormatException e) {                        
             AlertHelper.showError("Invalid Data",                 
-                    "Credit hours must be a whole number.");
+                    "Credit hours and capacity must be whole numbers.");
             return null;                                           
         }
     }

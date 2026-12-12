@@ -10,13 +10,17 @@ public class FileCourseRepository extends FileRepository<Course> {
 
     @Override
     protected String toLine(Course c) {
-        return c.getCode() + "," + c.getName() + "," + c.getCreditHours();
+        return c.getCode() + "," + c.getName() + "," + c.getCreditHours() + "," + c.getCapacity();
     }
 
     @Override
     protected Course fromLine(String line) {
         String[] p = line.split(",");
-        return new Course(p[0].trim(), p[1].trim(), Integer.parseInt(p[2].trim()));
+        int capacity = p.length > 3
+                ? Integer.parseInt(p[3].trim())
+                : 30;
+        return new Course(p[0].trim(), p[1].trim(),
+                Integer.parseInt(p[2].trim()), capacity);
     }
 
     @Override
