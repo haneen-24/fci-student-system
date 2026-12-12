@@ -20,6 +20,9 @@ public class CourseValidator implements Validator<Course>{
         if (course.getCreditHours() <= 0){
             return "Credit hours must be greater than zero";
         }
+        if (course.getCapacity() <= 0){
+            return "Course capacity must be greater than 0 ";
+        }
         return null;
     }
 }
